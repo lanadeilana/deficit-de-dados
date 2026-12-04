@@ -42,7 +42,11 @@ def baixar(tabela, periodos):
         cabecalho, *linhas = resp.json()
     except ValueError:
         sys.exit(f"Tabela {tabela}: o SIDRA não devolveu JSON. Início da resposta:\n{resp.text[:500]}")
-    col_item = next((k for k, v in cabecalho.items() if v.startswith("Geral, grupo")), None)
+    col_item = next(
+        (k for k, v in cabecalho.items()
+         if v.startswith("Geral, grupo") and not v.endswith("(Código)")),
+        None,
+    )
     col_mes = next((k for k, v in cabecalho.items() if v.startswith("Mês (Código)")), None)
     if col_item is None or col_mes is None:
         sys.exit(f"Tabela {tabela}: colunas inesperadas no cabeçalho:\n{cabecalho}")
